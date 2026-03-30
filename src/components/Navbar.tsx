@@ -2,7 +2,10 @@
 
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Video, Calendar, Sparkles, LayoutDashboard, User, Zap, FileText, Palette } from 'lucide-react';
+import { 
+  Video, Calendar, Sparkles, LayoutDashboard, 
+  User, Zap, FileText, Palette, BarChart3 
+} from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 
@@ -16,6 +19,7 @@ const Navbar = () => {
     { name: 'Scripts', path: '/scripts', icon: FileText },
     { name: 'Hooks', path: '/hooks', icon: Zap },
     { name: 'Brand', path: '/brand', icon: Palette },
+    { name: 'Analytics', path: '/analytics', icon: BarChart3 },
   ];
 
   return (
@@ -27,13 +31,13 @@ const Navbar = () => {
             <span className="text-xl font-bold tracking-tight">TubeAI</span>
           </div>
           
-          <div className="flex w-full items-center justify-around md:w-auto md:justify-end md:gap-8">
+          <div className="flex w-full items-center justify-around md:w-auto md:justify-end md:gap-8 overflow-x-auto no-scrollbar">
             {navItems.map((item) => (
               <Link
                 key={item.path}
                 to={item.path}
                 className={cn(
-                  "flex flex-col items-center gap-1 text-xs font-medium transition-colors hover:text-primary md:flex-row md:text-sm",
+                  "flex flex-col items-center gap-1 text-[10px] font-medium transition-colors hover:text-primary md:flex-row md:text-sm shrink-0 px-2",
                   location.pathname === item.path ? "text-primary" : "text-muted-foreground"
                 )}
               >
@@ -41,7 +45,7 @@ const Navbar = () => {
                 <span className="hidden lg:inline">{item.name}</span>
               </Link>
             ))}
-            <Link to="/profile">
+            <Link to="/profile" className="shrink-0">
               <Button variant="ghost" size="icon" className="rounded-full">
                 <User className="h-5 w-5" />
               </Button>

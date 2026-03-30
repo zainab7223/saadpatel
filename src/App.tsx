@@ -13,6 +13,7 @@ import PricingPage from "./pages/Pricing";
 import ProfilePage from "./pages/Profile";
 import LoginPage from "./pages/Login";
 import BrandKit from "./pages/BrandKit";
+import AnalyticsPage from "./pages/Analytics";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -34,6 +35,7 @@ const AppRoutes = () => (
     <Route path="/pricing" element={<ProtectedRoute><PricingPage /></ProtectedRoute>} />
     <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
     <Route path="/brand" element={<ProtectedRoute><BrandKit /></ProtectedRoute>} />
+    <Route path="/analytics" element={<ProtectedRoute><AnalyticsPage /></ProtectedRoute>} />
     <Route path="*" element={<NotFound />} />
   </Routes>
 );
