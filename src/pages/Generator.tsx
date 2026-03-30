@@ -1,0 +1,149 @@
+"use client";
+
+import React, { useState } from 'react';
+import Navbar from '@/components/Navbar';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Sparkles, Video, Wand2, Loader2 } from 'lucide-react';
+import { showSuccess } from '@/utils/toast';
+
+const GeneratorPage = () => {
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [credits, setCredits] = useState(3);
+
+  const handleGenerate = () => {
+    if (credits <= 0) {
+      alert("No credits left! Please upgrade your plan.");
+      return;
+    }
+    setIsGenerating(true);
+    setTimeout(() => {
+      setIsGenerating(false);
+      setCredits(prev => prev - 1);
+      showSuccess("Video generation started! Check your dashboard in a few minutes.");
+    }, 2000);
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-50 pb-20 md:pt-20">
+      <Navbar />
+      <main className="container mx-auto px-4 py-8">
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900 text-left">AI Video Generator</h1>
+          <p className="text-slate-500 text-left">Transform your ideas into high-quality YouTube videos.</p>
+        </div>
+
+        <div className="grid gap-8 lg:grid-cols-3">
+          <div className="lg:col-span-2 space-y-6">
+            <Card className="border-none shadow-md">
+              <CardHeader>
+                <CardTitle>Video Details</CardTitle>
+                <CardDescription>Provide the context for your AI-generated video.</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="title">Video Title</Label>
+                  <Input id="title" placeholder="e.g., The Future of Space Exploration" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="prompt">Detailed Prompt</Label>
+                  <Textarea 
+                    id="prompt" 
+                    placeholder="Describe what you want the video to be about, the tone, and key points to cover..." 
+                    className="min-h-[150px]"
+                  />
+                </div>
+                <div className="grid gap-4 md:grid-cols-2">
+                  <div className="space-y-2">
+                    <Label>Video Style</Label>
+                    <Select defaultValue="cinematic">
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select style" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="cinematic">Cinematic</SelectItem>
+                        <SelectItem value="minimalist">Minimalist</SelectItem>
+                        <SelectItem value="vibrant">Vibrant</SelectItem>
+                        <SelectItem value="educational">Educational</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Voiceover Tone</Label>
+                    <Select defaultValue="professional">
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select tone" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="professional">Professional</SelectItem>
+                        <SelectItem value="energetic">Energetic</SelectItem>
+                        <SelectItem value="calm">Calm</SelectItem>
+                        <SelectItem value="storyteller">Storyteller</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <div className="flex justify-end">
+              <Button 
+                size="lg" 
+                className="rounded-full px-8 shadow-lg" 
+                onClick={handleGenerate}
+                disabled={isGenerating}
+              >
+                {isGenerating ? (
+                  <>
+                    <Loader2 className="mr-2 h-5 w-5 animate-spin" /> Generating...
+                  </>
+                ) : (
+                  <>
+                    <Wand2 className="mr-2 h-5 w-5" /> Generate Video (1 Credit)
+                  </>
+                )}
+              </Button>
+            </div>
+          </div>
+
+          <div className="space-y-6">
+            <Card className="border-none bg-slate-900 text-white shadow-xl">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Sparkles className="h-5 w-5 text-yellow-400" />
+                  Your Credits
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-center py-4">
+                  <span className="text-5xl font-bold">{credits}</span>
+                  <p className="mt-2 text-slate-400">Videos remaining</p>
+                </div>
+                <Button variant="secondary" className="w-full mt-4">
+                  Get More Credits
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card className="border-none shadow-md">
+              <CardHeader>
+                <CardTitle className="text-sm font-medium">Tips for better results</CardTitle>
+              </CardHeader>
+              <CardContent className="text-sm text-slate-500 space-y-2">
+                <p>• Be specific about the target audience.</p>
+                <p>• Mention any specific keywords you want to include.</p>
+                <p>• Choose a style that matches your channel's brand.</p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+};
+
+export default GeneratorPage;
