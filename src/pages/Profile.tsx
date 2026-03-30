@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Navbar from '@/components/Navbar';
+import { useAuth } from '@/contexts/AuthContext';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -11,7 +12,7 @@ import { Smartphone, Mail, LogOut, ShieldCheck } from 'lucide-react';
 import { showSuccess } from '@/utils/toast';
 
 const ProfilePage = () => {
-  const [isVerified, setIsVerified] = useState(false);
+  const { user, verifyMobile, logout } = useAuth();
   const [phoneNumber, setPhoneNumber] = useState('');
   const [otp, setOtp] = useState('');
   const [showOtp, setShowOtp] = useState(false);
@@ -24,9 +25,11 @@ const ProfilePage = () => {
 
   const handleVerify = () => {
     if (!otp) return;
-    setIsVerified(true);
+    verifyMobile();
     showSuccess("Mobile number verified! 3 credits added to your account.");
   };
+
+  if (!user) return null;
 
   return (
     <div className="min-h-screen bg-slate-50 pb-20 md:pt-20">
@@ -45,7 +48,7 @@ const ProfilePage = () => {
                 <CardDescription>Verify your mobile number to receive 3 free video credits.</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
-                {isVerified ? (
+                {user.isVerified ? (
                   <div className="flex items-center gap-3 rounded-lg bg-green-50 p-4 text-green-700">
                     <ShieldCheck className="h-6 w-6" />
                     <div>
@@ -98,13 +101,13 @@ const ProfilePage = () => {
                 <div className="grid gap-4 md:grid-cols-2">
                   <div className="space-y-2">
                     <Label>Full Name</Label>
-                    <Input defaultValue="John Doe" />
+                    <Input defaultValue={user.name} />
                   </div>
                   <div className="space-y-2">
                     <Label>Email Address</Label>
                     <div className="flex items-center gap-2 rounded-md border bg-slate-50 px-3 py-2 text-sm text-slate-500">
                       <Mail className="h-4 w-4" />
-                      john.doe@gmail.com
+                      {user.email}
                     </div>
                   </div>
                 </div>
@@ -125,13 +128,13 @@ const ProfilePage = () => {
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-medium">Credits Left</span>
-                  <span className="font-bold">3 / 3</span>
+                  <span className="font-bold">{user.credits} / 3</span>
                 </div>
                 <Button variant="outline" className="w-full">Manage Billing</Button>
               </CardContent>
             </Card>
 
-            <Button variant="destructive" className="w-full gap-2">
+            <Button variant="destructive" className="w-full gap-2" onClick={logout}>
               <LogOut className="h-4 w-4" /> Sign Out
             </Button>
           </div>
