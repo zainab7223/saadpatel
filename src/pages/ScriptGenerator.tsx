@@ -1,16 +1,17 @@
 "use client";
 
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
-import { Sparkles, Copy, RefreshCw, Lightbulb, FileText } from 'lucide-react';
+import { Sparkles, Copy, RefreshCw, Lightbulb, FileText, Wand2 } from 'lucide-react';
 import { showSuccess } from '@/utils/toast';
 
 const ScriptGenerator = () => {
+  const navigate = useNavigate();
   const [topic, setTopic] = useState('');
   const [generatedContent, setGeneratedContent] = useState<{ ideas: string[], script: string } | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -18,7 +19,6 @@ const ScriptGenerator = () => {
   const generateContent = () => {
     if (!topic) return;
     setIsLoading(true);
-    // Simulate AI generation
     setTimeout(() => {
       setGeneratedContent({
         ideas: [
@@ -31,6 +31,16 @@ const ScriptGenerator = () => {
       setIsLoading(false);
       showSuccess("Content ideas and script generated!");
     }, 1500);
+  };
+
+  const sendToGenerator = () => {
+    if (!generatedContent) return;
+    navigate('/generate', { 
+      state: { 
+        title: topic, 
+        prompt: generatedContent.script 
+      } 
+    });
   };
 
   const copyToClipboard = (text: string) => {
@@ -104,9 +114,14 @@ const ScriptGenerator = () => {
                       <FileText className="h-5 w-5 text-blue-500" />
                       <CardTitle>Generated Script</CardTitle>
                     </div>
-                    <Button variant="outline" size="sm" onClick={() => copyToClipboard(generatedContent.script)}>
-                      <Copy className="mr-2 h-4 w-4" /> Copy Script
-                    </Button>
+                    <div className="flex gap-2">
+                      <Button variant="outline" size="sm" onClick={() => copyToClipboard(generatedContent.script)}>
+                        <Copy className="mr-2 h-4 w-4" /> Copy
+                      </Button>
+                      <Button size="sm" onClick={sendToGenerator} className="bg-primary text-white">
+                        <Wand2 className="mr-2 h-4 w-4" /> Create Video
+                      </Button>
+                    </div>
                   </CardHeader>
                   <CardContent>
                     <div className="rounded-lg bg-slate-900 p-4 text-slate-300 font-mono text-sm whitespace-pre-wrap">

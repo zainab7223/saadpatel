@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Video, Calendar, Sparkles, LayoutDashboard, User, Zap, FileText } from 'lucide-react';
+import { Video, Calendar, Sparkles, LayoutDashboard, User, Zap, FileText, Palette } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 
@@ -15,6 +15,7 @@ const Navbar = () => {
     { name: 'Generator', path: '/generate', icon: Sparkles },
     { name: 'Scripts', path: '/scripts', icon: FileText },
     { name: 'Hooks', path: '/hooks', icon: Zap },
+    { name: 'Brand', path: '/brand', icon: Palette },
   ];
 
   return (
@@ -37,7 +38,7 @@ const Navbar = () => {
                 )}
               >
                 <item.icon className="h-5 w-5" />
-                <span>{item.name}</span>
+                <span className="hidden lg:inline">{item.name}</span>
               </Link>
             ))}
             <Link to="/profile">

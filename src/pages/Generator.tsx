@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import { useAuth } from '@/contexts/AuthContext';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -14,8 +15,18 @@ import { showSuccess, showError } from '@/utils/toast';
 import { Link } from 'react-router-dom';
 
 const GeneratorPage = () => {
+  const location = useLocation();
   const { user, useCredit } = useAuth();
   const [isGenerating, setIsGenerating] = useState(false);
+  const [title, setTitle] = useState('');
+  const [prompt, setPrompt] = useState('');
+
+  useEffect(() => {
+    if (location.state) {
+      if (location.state.title) setTitle(location.state.title);
+      if (location.state.prompt) setPrompt(location.state.prompt);
+    }
+  }, [location.state]);
 
   const handleGenerate = () => {
     if (!user) return;
@@ -59,7 +70,12 @@ const GeneratorPage = () => {
               <CardContent className="space-y-4">
                 <div className="space-y-2">
                   <Label htmlFor="title">Video Title</Label>
-                  <Input id="title" placeholder="e.g., The Future of Space Exploration" />
+                  <Input 
+                    id="title" 
+                    placeholder="e.g., The Future of Space Exploration" 
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                  />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="prompt">Detailed Prompt</Label>
@@ -67,6 +83,8 @@ const GeneratorPage = () => {
                     id="prompt" 
                     placeholder="Describe what you want the video to be about, the tone, and key points to cover..." 
                     className="min-h-[150px]"
+                    value={prompt}
+                    onChange={(e) => setPrompt(e.target.value)}
                   />
                 </div>
                 <div className="grid gap-4 md:grid-cols-2">
