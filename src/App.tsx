@@ -8,6 +8,7 @@ import Index from "./pages/Index";
 import CalendarPage from "./pages/Calendar";
 import GeneratorPage from "./pages/Generator";
 import HooksPage from "./pages/Hooks";
+import ScriptGenerator from "./pages/ScriptGenerator";
 import PricingPage from "./pages/Pricing";
 import ProfilePage from "./pages/Profile";
 import LoginPage from "./pages/Login";
@@ -27,6 +28,7 @@ const AppRoutes = () => (
     <Route path="/" element={<ProtectedRoute><Index /></ProtectedRoute>} />
     <Route path="/calendar" element={<ProtectedRoute><CalendarPage /></ProtectedRoute>} />
     <Route path="/generate" element={<ProtectedRoute><GeneratorPage /></ProtectedRoute>} />
+    <Route path="/scripts" element={<ProtectedRoute><ScriptGenerator /></ProtectedRoute>} />
     <Route path="/hooks" element={<ProtectedRoute><HooksPage /></ProtectedRoute>} />
     <Route path="/pricing" element={<ProtectedRoute><PricingPage /></ProtectedRoute>} />
     <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />

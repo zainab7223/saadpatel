@@ -2,31 +2,43 @@
 
 import React, { useState } from 'react';
 import Navbar from '@/components/Navbar';
+import { useAuth } from '@/contexts/AuthContext';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Sparkles, Video, Wand2, Loader2 } from 'lucide-react';
-import { showSuccess } from '@/utils/toast';
+import { Sparkles, Video, Wand2, Loader2, AlertCircle } from 'lucide-react';
+import { showSuccess, showError } from '@/utils/toast';
+import { Link } from 'react-router-dom';
 
 const GeneratorPage = () => {
+  const { user, useCredit } = useAuth();
   const [isGenerating, setIsGenerating] = useState(false);
-  const [credits, setCredits] = useState(3);
 
   const handleGenerate = () => {
-    if (credits <= 0) {
-      alert("No credits left! Please upgrade your plan.");
+    if (!user) return;
+    
+    if (user.credits <= 0) {
+      showError("No credits left! Please upgrade your plan or verify your mobile.");
       return;
     }
+
     setIsGenerating(true);
     setTimeout(() => {
-      setIsGenerating(false);
-      setCredits(prev => prev - 1);
-      showSuccess("Video generation started! Check your dashboard in a few minutes.");
+      const success = useCredit();
+      if (success) {
+        setIsGenerating(false);
+        showSuccess("Video generation started! Check your dashboard in a few minutes.");
+      } else {
+        setIsGenerating(false);
+        showError("Failed to use credit. Please try again.");
+      }
     }, 2000);
   };
+
+  if (!user) return null;
 
   return (
     <div className="min-h-screen bg-slate-50 pb-20 md:pt-20">
@@ -95,7 +107,7 @@ const GeneratorPage = () => {
                 size="lg" 
                 className="rounded-full px-8 shadow-lg" 
                 onClick={handleGenerate}
-                disabled={isGenerating}
+                disabled={isGenerating || user.credits <= 0}
               >
                 {isGenerating ? (
                   <>
@@ -120,25 +132,38 @@ const GeneratorPage = () => {
               </CardHeader>
               <CardContent>
                 <div className="text-center py-4">
-                  <span className="text-5xl font-bold">{credits}</span>
+                  <span className="text-5xl font-bold">{user.credits}</span>
                   <p className="mt-2 text-slate-400">Videos remaining</p>
                 </div>
-                <Button variant="secondary" className="w-full mt-4">
-                  Get More Credits
-                </Button>
+                {user.credits <= 0 && (
+                  <div className="mb-4 flex items-start gap-2 rounded-lg bg-red-500/10 p-3 text-xs text-red-200">
+                    <AlertCircle className="h-4 w-4 shrink-0" />
+                    <p>You've run out of credits. Upgrade your plan to continue creating.</p>
+                  </div>
+                )}
+                <Link to="/pricing">
+                  <Button variant="secondary" className="w-full">
+                    Get More Credits
+                  </Button>
+                </Link>
               </CardContent>
             </Card>
 
-            <Card className="border-none shadow-md">
-              <CardHeader>
-                <CardTitle className="text-sm font-medium">Tips for better results</CardTitle>
-              </CardHeader>
-              <CardContent className="text-sm text-slate-500 space-y-2">
-                <p>• Be specific about the target audience.</p>
-                <p>• Mention any specific keywords you want to include.</p>
-                <p>• Choose a style that matches your channel's brand.</p>
-              </CardContent>
-            </Card>
+            {!user.isVerified && (
+              <Card className="border-none bg-amber-50 shadow-md">
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-sm font-bold text-amber-800">Unlock 3 Free Credits</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-xs text-amber-700 mb-4">Verify your mobile number to get your first 3 videos for free.</p>
+                  <Link to="/profile">
+                    <Button variant="outline" className="w-full border-amber-200 text-amber-800 hover:bg-amber-100">
+                      Verify Now
+                    </Button>
+                  </Link>
+                </CardContent>
+              </Card>
+            )}
           </div>
         </div>
       </main>

@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Video, Calendar, Sparkles, LayoutDashboard, User, Zap } from 'lucide-react';
+import { Video, Calendar, Sparkles, LayoutDashboard, User, Zap, FileText } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 
@@ -13,6 +13,7 @@ const Navbar = () => {
     { name: 'Dashboard', path: '/', icon: LayoutDashboard },
     { name: 'Calendar', path: '/calendar', icon: Calendar },
     { name: 'Generator', path: '/generate', icon: Sparkles },
+    { name: 'Scripts', path: '/scripts', icon: FileText },
     { name: 'Hooks', path: '/hooks', icon: Zap },
   ];
 
