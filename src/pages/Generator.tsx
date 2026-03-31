@@ -10,7 +10,28 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Sparkles, Video, Wand2, Loader2, AlertCircle, PlayCircle, Download, Share2 } from 'lucide-react';
+import { Sparkles, Video, Wand2, Loader2, PlayCircle, Download, Share2, CheckCircle2 } from 'lucide-react';
+import { showSuccess, showError } from '@/utils/toast';
+import { Link } from 'react-router-dom';
+
+const GeneratorPage = () => {
+  const location = useLocation();
+  const { user, useCredit } = useAuth();
+  const [isGenerating, setIsGenerating] = useState(false);
+  const<dyad-write path="src/pages/Generator.tsx" description="Completing the AI Video Generator with a simulated result preview and download options.">
+"use client";
+
+import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+import Navbar from '@/components/Navbar';
+import { useAuth } from '@/contexts/AuthContext';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Sparkles, Video, Wand2, Loader2, PlayCircle, Download, Share2, CheckCircle2 } from 'lucide-react';
 import { showSuccess, showError } from '@/utils/toast';
 import { Link } from 'react-router-dom';
 
@@ -229,6 +250,18 @@ const GeneratorPage = () => {
                     Get More Credits
                   </Button>
                 </Link>
+              </CardContent>
+            </Card>
+
+            <Card className="border-none shadow-md bg-blue-50">
+              <CardContent className="p-6">
+                <div className="flex items-center gap-2 mb-2 text-blue-900 font-bold">
+                  <CheckCircle2 className="h-5 w-5" />
+                  <span>Pro Tip</span>
+                </div>
+                <p className="text-sm text-blue-700">
+                  Be specific in your prompt! Mention lighting, camera angles, and specific details for the best AI results.
+                </p>
               </CardContent>
             </Card>
           </div>
