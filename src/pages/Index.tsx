@@ -9,7 +9,7 @@ import { Progress } from '@/components/ui/progress';
 import { 
   Video, Plus, ArrowRight, Zap, Clock, Sparkles, 
   ShieldCheck, PlayCircle, Download, Share2, MoreVertical,
-  X
+  X, HelpCircle, BookOpen
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
@@ -28,6 +28,12 @@ const Index = () => {
   if (!user) return null;
 
   const totalCredits = 3;
+  const tutorials = [
+    { id: 't1', title: 'How to generate your first video', duration: '1:20', thumb: 'https://images.unsplash.com/photo-1492724441997-5dc865305da7?w=400&q=80' },
+    { id: 't2', title: 'Mastering AI Prompts', duration: '2:45', thumb: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&q=80' },
+    { id: 't3', title: 'Using the Brand Kit', duration: '1:50', thumb: 'https://images.unsplash.com/photo-1557683316-973673baf926?w=400&q=80' },
+  ];
+
   const recentVideos = [
     { 
       id: '1', 
@@ -46,15 +52,6 @@ const Index = () => {
       thumbnail: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&auto=format&fit=crop&q=60',
       duration: '1:20',
       progress: 65
-    },
-    { 
-      id: '3', 
-      title: 'Morning Routine for Success', 
-      status: 'completed', 
-      date: 'Yesterday', 
-      thumbnail: 'https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=800&auto=format&fit=crop&q=60',
-      duration: '0:58',
-      views: '850'
     },
   ];
 
@@ -79,7 +76,7 @@ const Index = () => {
           <div className="grid gap-6 md:grid-cols-3 max-w-5xl mx-auto">
             <Card className="border-2 border-primary/20 shadow-xl bg-white overflow-hidden group hover:border-primary/40 transition-all">
               <div className="bg-primary px-4 py-2 text-white text-xs font-bold text-center uppercase tracking-wider">
-                Your Free Credits
+                Your Credits
               </div>
               <CardHeader className="pb-2">
                 <div className="flex items-center justify-between">
@@ -93,23 +90,9 @@ const Index = () => {
               </CardHeader>
               <CardContent>
                 <Progress value={(user.credits / totalCredits) * 100} className="h-2 mb-4" />
-                {!user.isVerified ? (
-                  <div className="rounded-lg bg-amber-50 p-3 border border-amber-100">
-                    <p className="text-xs text-amber-800 flex items-start gap-2">
-                      <ShieldCheck className="h-4 w-4 shrink-0 mt-0.5" />
-                      <span>Verify mobile number to unlock your <strong>3 free credits</strong>.</span>
-                    </p>
-                    <Link to="/profile">
-                      <Button variant="link" className="h-auto p-0 text-xs text-amber-900 font-bold mt-1">
-                        Verify Now <ArrowRight className="ml-1 h-3 w-3" />
-                      </Button>
-                    </Link>
-                  </div>
-                ) : (
-                  <p className="text-xs text-slate-500">
-                    You have {user.credits} credits remaining for this month.
-                  </p>
-                )}
+                <p className="text-xs text-slate-500">
+                  You have {user.credits} credits remaining for this month.
+                </p>
               </CardContent>
             </Card>
 
@@ -143,18 +126,37 @@ const Index = () => {
       </div>
 
       <main className="container mx-auto px-4 py-12">
+        {/* How to Use Section */}
+        <div className="mb-16">
+          <div className="flex items-center gap-2 mb-6">
+            <HelpCircle className="h-6 w-6 text-primary" />
+            <h2 className="text-2xl font-bold text-slate-900">How to use TubeAI</h2>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            {tutorials.map((tut) => (
+              <Card key={tut.id} className="group cursor-pointer overflow-hidden border-none shadow-sm hover:shadow-md transition-all">
+                <div className="relative aspect-video">
+                  <img src={tut.thumb} alt={tut.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                  <div className="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <PlayCircle className="h-12 w-12 text-white" />
+                  </div>
+                  <div className="absolute bottom-2 right-2 bg-black/60 text-white text-[10px] px-1.5 py-0.5 rounded font-bold">
+                    {tut.duration}
+                  </div>
+                </div>
+                <CardContent className="p-4">
+                  <h3 className="font-bold text-sm text-slate-800 line-clamp-1">{tut.title}</h3>
+                  <p className="text-xs text-slate-500 mt-1">Tutorial • Watch now</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+
         <div className="flex items-center justify-between mb-8">
           <div>
             <h2 className="text-2xl font-bold text-slate-900">Your Video Library</h2>
             <p className="text-slate-500">Manage and download your AI-generated content.</p>
-          </div>
-          <div className="flex gap-2">
-            <Button variant="outline" size="sm" className="hidden md:flex rounded-full">
-              Filter
-            </Button>
-            <Button variant="outline" size="sm" className="hidden md:flex rounded-full">
-              View All
-            </Button>
           </div>
         </div>
 
@@ -193,28 +195,11 @@ const Index = () => {
                     <h3 className="font-bold text-slate-800 line-clamp-1 group-hover:text-primary transition-colors">{video.title}</h3>
                     <div className="flex items-center gap-2 mt-1">
                       <p className="text-xs text-slate-400">{video.date}</p>
-                      {video.views && (
-                        <>
-                          <span className="text-slate-300">•</span>
-                          <p className="text-xs text-slate-400">{video.views} views</p>
-                        </>
-                      )}
                     </div>
                   </div>
                   <Badge variant={video.status === 'completed' ? 'default' : 'secondary'} className={video.status === 'completed' ? 'bg-green-100 text-green-700 hover:bg-green-100' : ''}>
                     {video.status}
                   </Badge>
-                </div>
-                <div className="mt-4 flex gap-2">
-                  <Button variant="ghost" size="sm" className="flex-1 text-xs rounded-full hover:bg-slate-100">
-                    <Download className="mr-1.5 h-3 w-3" /> Download
-                  </Button>
-                  <Button variant="ghost" size="sm" className="flex-1 text-xs rounded-full hover:bg-slate-100">
-                    <Share2 className="mr-1.5 h-3 w-3" /> Share
-                  </Button>
-                  <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full">
-                    <MoreVertical className="h-4 w-4 text-slate-400" />
-                  </Button>
                 </div>
               </CardContent>
             </Card>
@@ -244,7 +229,6 @@ const Index = () => {
               <div className="text-center text-white">
                 <PlayCircle className="h-20 w-20 mx-auto mb-4 opacity-80" />
                 <p className="text-lg font-medium">Previewing: {selectedVideo?.title}</p>
-                <p className="text-sm opacity-60">Video player would initialize here</p>
               </div>
             </div>
             <Button 
@@ -255,36 +239,6 @@ const Index = () => {
             >
               <X className="h-6 w-6" />
             </Button>
-          </div>
-          <div className="p-6 bg-white">
-            <div className="flex items-center justify-between mb-4">
-              <div>
-                <h2 className="text-2xl font-bold text-slate-900">{selectedVideo?.title}</h2>
-                <p className="text-slate-500 text-sm">Generated {selectedVideo?.date} • {selectedVideo?.duration}</p>
-              </div>
-              <div className="flex gap-2">
-                <Button className="rounded-full">
-                  <Download className="mr-2 h-4 w-4" /> Download HD
-                </Button>
-                <Button variant="outline" className="rounded-full">
-                  <Share2 className="mr-2 h-4 w-4" /> Share
-                </Button>
-              </div>
-            </div>
-            <div className="grid grid-cols-3 gap-4 pt-4 border-t">
-              <div className="text-center p-3 rounded-xl bg-slate-50">
-                <p className="text-xs text-slate-500 uppercase font-bold tracking-wider">Resolution</p>
-                <p className="font-bold text-slate-900">1080p (HD)</p>
-              </div>
-              <div className="text-center p-3 rounded-xl bg-slate-50">
-                <p className="text-xs text-slate-500 uppercase font-bold tracking-wider">Aspect Ratio</p>
-                <p className="font-bold text-slate-900">16:9</p>
-              </div>
-              <div className="text-center p-3 rounded-xl bg-slate-50">
-                <p className="text-xs text-slate-500 uppercase font-bold tracking-wider">AI Model</p>
-                <p className="font-bold text-slate-900">TubeAI v2.4</p>
-              </div>
-            </div>
           </div>
         </DialogContent>
       </Dialog>
