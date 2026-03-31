@@ -10,30 +10,10 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Sparkles, Video, Wand2, Loader2, PlayCircle, Download, Share2, CheckCircle2 } from 'lucide-react';
+import { Sparkles, Video, Wand2, Loader2, PlayCircle, Download, Share2, CheckCircle2, Smartphone, Monitor } from 'lucide-react';
 import { showSuccess, showError } from '@/utils/toast';
 import { Link } from 'react-router-dom';
-
-const GeneratorPage = () => {
-  const location = useLocation();
-  const { user, useCredit } = useAuth();
-  const [isGenerating, setIsGenerating] = useState(false);
-  const<dyad-write path="src/pages/Generator.tsx" description="Completing the AI Video Generator with a simulated result preview and download options.">
-"use client";
-
-import React, { useState, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
-import Navbar from '@/components/Navbar';
-import { useAuth } from '@/contexts/AuthContext';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Sparkles, Video, Wand2, Loader2, PlayCircle, Download, Share2, CheckCircle2 } from 'lucide-react';
-import { showSuccess, showError } from '@/utils/toast';
-import { Link } from 'react-router-dom';
+import { cn } from '@/lib/utils';
 
 const GeneratorPage = () => {
   const location = useLocation();
@@ -42,6 +22,7 @@ const GeneratorPage = () => {
   const [progress, setProgress] = useState(0);
   const [title, setTitle] = useState('');
   const [prompt, setPrompt] = useState('');
+  const [aspectRatio, setAspectRatio] = useState<'9:16' | '16:9'>('9:16');
   const [generatedVideo, setGeneratedVideo] = useState<any>(null);
 
   useEffect(() => {
@@ -67,7 +48,6 @@ const GeneratorPage = () => {
     setProgress(0);
     setGeneratedVideo(null);
 
-    // Simulate progress
     const interval = setInterval(() => {
       setProgress(prev => {
         if (prev >= 100) {
@@ -84,8 +64,11 @@ const GeneratorPage = () => {
         setIsGenerating(false);
         setGeneratedVideo({
           title: title || "AI Generated Masterpiece",
-          thumbnail: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=800&q=80",
-          duration: "0:55"
+          thumbnail: aspectRatio === '9:16' 
+            ? "https://images.unsplash.com/photo-1512428559083-a40ce7ba6e6f?w=400&q=80" 
+            : "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=800&q=80",
+          duration: aspectRatio === '9:16' ? "0:30" : "1:20",
+          ratio: aspectRatio
         });
         showSuccess("Video generated successfully!");
       } else {
@@ -103,7 +86,7 @@ const GeneratorPage = () => {
       <main className="container mx-auto px-4 py-8">
         <div className="mb-8">
           <h1 className="text-3xl font-bold tracking-tight text-slate-900 text-left">AI Video Generator</h1>
-          <p className="text-slate-500 text-left">Transform your ideas into high-quality YouTube videos.</p>
+          <p className="text-slate-500 text-left">Transform your ideas into high-quality YouTube content.</p>
         </div>
 
         <div className="grid gap-8 lg:grid-cols-3">
@@ -114,7 +97,33 @@ const GeneratorPage = () => {
                   <CardTitle>Video Details</CardTitle>
                   <CardDescription>Provide the context for your AI-generated video.</CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="space-y-6">
+                  <div className="space-y-2">
+                    <Label>Select Aspect Ratio</Label>
+                    <div className="grid grid-cols-2 gap-4">
+                      <button 
+                        onClick={() => setAspectRatio('9:16')}
+                        className={cn(
+                          "flex flex-col items-center justify-center p-4 rounded-xl border-2 transition-all",
+                          aspectRatio === '9:16' ? "border-primary bg-primary/5 text-primary" : "border-slate-100 hover:border-slate-200"
+                        )}
+                      >
+                        <Smartphone className="h-8 w-8 mb-2" />
+                        <span className="font-bold">Shorts (9:16)</span>
+                      </button>
+                      <button 
+                        onClick={() => setAspectRatio('16:9')}
+                        className={cn(
+                          "flex flex-col items-center justify-center p-4 rounded-xl border-2 transition-all",
+                          aspectRatio === '16:9' ? "border-primary bg-primary/5 text-primary" : "border-slate-100 hover:border-slate-200"
+                        )}
+                      >
+                        <Monitor className="h-8 w-8 mb-2" />
+                        <span className="font-bold">Video (16:9)</span>
+                      </button>
+                    </div>
+                  </div>
+
                   <div className="space-y-2">
                     <Label htmlFor="title">Video Title</Label>
                     <Input 
@@ -133,33 +142,6 @@ const GeneratorPage = () => {
                       value={prompt}
                       onChange={(e) => setPrompt(e.target.value)}
                     />
-                  </div>
-                  <div className="grid gap-4 md:grid-cols-2">
-                    <div className="space-y-2">
-                      <Label>Video Style</Label>
-                      <Select defaultValue="cinematic">
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select style" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="cinematic">Cinematic</SelectItem>
-                          <SelectItem value="minimalist">Minimalist</SelectItem>
-                          <SelectItem value="vibrant">Vibrant</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <div className="space-y-2">
-                      <Label>Voiceover Tone</Label>
-                      <Select defaultValue="professional">
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select tone" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="professional">Professional</SelectItem>
-                          <SelectItem value="energetic">Energetic</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
                   </div>
 
                   {isGenerating && (
@@ -197,7 +179,10 @@ const GeneratorPage = () => {
               </Card>
             ) : (
               <Card className="border-none shadow-xl overflow-hidden bg-white animate-in fade-in zoom-in duration-500">
-                <div className="relative aspect-video bg-slate-900">
+                <div className={cn(
+                  "relative bg-slate-900 flex items-center justify-center overflow-hidden",
+                  generatedVideo.ratio === '9:16' ? "aspect-[9/16] max-h-[600px] mx-auto" : "aspect-video"
+                )}>
                   <img src={generatedVideo.thumbnail} className="w-full h-full object-cover opacity-60" alt="Result" />
                   <div className="absolute inset-0 flex items-center justify-center">
                     <PlayCircle className="h-20 w-20 text-white cursor-pointer hover:scale-110 transition-transform" />
@@ -210,7 +195,7 @@ const GeneratorPage = () => {
                   <div className="flex items-center justify-between mb-6">
                     <div>
                       <h2 className="text-2xl font-bold text-slate-900">{generatedVideo.title}</h2>
-                      <p className="text-slate-500">Your AI video is ready to download.</p>
+                      <p className="text-slate-500">Your AI {generatedVideo.ratio === '9:16' ? 'Short' : 'Video'} is ready.</p>
                     </div>
                     <div className="flex gap-2">
                       <Button variant="outline" size="icon" className="rounded-full"><Share2 className="h-4 w-4" /></Button>
@@ -260,7 +245,7 @@ const GeneratorPage = () => {
                   <span>Pro Tip</span>
                 </div>
                 <p className="text-sm text-blue-700">
-                  Be specific in your prompt! Mention lighting, camera angles, and specific details for the best AI results.
+                  Shorts (9:16) are great for viral reach, while Videos (16:9) are better for deep-dive tutorials.
                 </p>
               </CardContent>
             </Card>
